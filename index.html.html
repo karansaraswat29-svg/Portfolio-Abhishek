@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Saraswat | Mechanical Design Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a26;
+            --accent: #00d9ff;
+            --accent-dim: #0077ff;
+            --text-primary: #e8e8f0;
+            --text-secondary: #9a9aab;
+            --text-tertiary: #6a6a7a;
+            --border: rgba(255, 255, 255, 0.06);
+            --card-bg: rgba(18, 18, 26, 0.7);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.85);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.98);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            z-index: 999;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.03), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 119, 255, 0.04), transparent 50%);
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 100px 100px;
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.2s forwards;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.4s forwards;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.6s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.8s forwards;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            border: 1px solid var(--accent);
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-left {
+            position: sticky;
+            top: 100px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .skill-category {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* ============================
+           RESUME SECTION
+        ============================ */
+        #resume {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .resume-viewer {
+            width: 100%;
+            height: 900px;
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .resume-fallback {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* ============================
+           PROFESSIONAL EXPERIENCE SECTION
+        ============================ */
+        #experience {
+            border-top: 1px solid var(--border);
+        }
+
+        .experience-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .exp-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .exp-card:hover {
+            border-color: rgba(0, 217, 255, 0.3);
+            transform: translateX(4px);
+        }
+
+        .exp-card:hover::before {
+            opacity: 1;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .exp-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.25rem;
+        }
+
+        .exp-company {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .exp-period {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.75rem;
+            white-space: nowrap;
+        }
+
+        .exp-bullets {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.25rem;
+        }
+
+        .exp-bullets li {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            padding-left: 1.4rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-bullets li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        .exp-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .exp-tool {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.15);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.72rem;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* ============================
+           TIMELINE SECTION
+        ============================ */
+        #timeline {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-container {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--accent) 10%, var(--accent) 90%, transparent);
+            opacity: 0.4;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 3rem 2rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2rem;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-secondary);
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+            transform: translateX(-4px);
+        }
+
+        .timeline-period {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .timeline-sub {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            font-family: 'DM Mono', monospace;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-points {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-points li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding-left: 1.2rem;
+            position: relative;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-points li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.2rem;
+            line-height: 1.2;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .project-tech-block {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .project-tech-block h4 {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.6rem;
+        }
+
+        .project-tech-block ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.3rem;
+        }
+
+        .project-tech-block li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .project-tech-block li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.75rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.15);
+            color: var(--accent);
+            padding: 0.35rem 0.85rem;
+            font-size: 0.75rem;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* FEA Section */
+        #fea {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        /* FEA Engineering Workflow Block */
+        .fea-workflow-block {
+            background: var(--bg-tertiary);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .fea-workflow-block h3 {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.25rem;
+        }
+
+        .fea-workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .fea-workflow-item {
+            border-left: 2px solid rgba(0, 217, 255, 0.3);
+            padding-left: 1rem;
+        }
+
+        .fea-workflow-item h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--text-primary);
+        }
+
+        .fea-workflow-item p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .fea-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .fea-study {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .fea-study:hover {
+            border-color: var(--accent);
+        }
+
+        .fea-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .fea-study-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .fea-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            background: rgba(0, 217, 255, 0.05);
+            padding: 0.4rem 0.75rem;
+            border: 1px solid rgba(0, 217, 255, 0.15);
+            white-space: nowrap;
+        }
+
+        .fea-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .fea-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        .fea-img:hover {
+            transform: scale(1.02);
+        }
+
+        .fea-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-group h4 {
+            font-size: 0.8rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-group p,
+        .detail-group ul {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .detail-group ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-group li {
+            padding-left: 1.2rem;
+            position: relative;
+            margin-bottom: 0.4rem;
+        }
+
+        .detail-group li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* CAD Models Section */
+        #cad-models {
+            border-top: 1px solid var(--border);
+        }
+
+        .cad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cad-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cad-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .cad-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .cad-card:hover .cad-image {
+            transform: scale(1.1);
+        }
+
+        .cad-name {
+            padding: 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            color: var(--text-secondary);
+        }
+
+        /* ============================
+           CONNECT SECTION
+        ============================ */
+        #connect {
+            border-top: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .connect-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .connect-left p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .contact-item a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-icon {
+            color: var(--accent);
+            font-size: 0.85rem;
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        .connect-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-field label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            resize: none;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-field input::placeholder,
+        .form-field textarea::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-cta {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-cta strong {
+            color: var(--accent);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-left {
+                position: static;
+            }
+
+            .fea-images {
+                grid-template-columns: 1fr;
+            }
+
+            .connect-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cad-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .fea-details {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+
+            .resume-viewer {
+                height: 600px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* ============================
+           CORE SKILLS SECTION
+        ============================ */
+        #core-skills {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .skills-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.5rem 1.75rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(0, 217, 255, 0.08);
+            border-color: rgba(0, 217, 255, 0.35);
+        }
+
+        .skill-card-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.6rem;
+        }
+
+        .skill-card-tools {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Enhanced hover for existing .project-card and .exp-card */
+        .project-card:hover,
+        .exp-card:hover,
+        .fea-study:hover,
+        .cad-card:hover {
+            box-shadow: 0 12px 32px rgba(0, 217, 255, 0.08);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ABHISHEK SARASWAT</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#core-skills">Skills</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#fea">FEA Studies</a></li>
+                <li><a href="#cad-models">CAD Models</a></li>
+                <li><a href="#connect">Contact</a></li>
+            </ul>
+            <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" onclick="closeMobileMenu()">About</a>
+        <a href="#core-skills" onclick="closeMobileMenu()">Skills</a>
+        <a href="#resume" onclick="closeMobileMenu()">Resume</a>
+        <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+        <a href="#timeline" onclick="closeMobileMenu()">Timeline</a>
+        <a href="#projects" onclick="closeMobileMenu()">Projects</a>
+        <a href="#fea" onclick="closeMobileMenu()">FEA Studies</a>
+        <a href="#cad-models" onclick="closeMobileMenu()">CAD Models</a>
+        <a href="#connect" onclick="closeMobileMenu()">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="grid-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-tag">M.Tech · Mechanical Design</div>
+            <h1>Mechanical Design<br><span class="gradient-text">Engineer</span></h1>
+            <p class="hero-subtitle">
+                Specializing in CAD design, FEA validation, and EV systems engineering. 
+                Transforming concepts into validated mechanical solutions through SolidWorks, 
+                Creo, and Fusion 360.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary">View Projects</a>
+                <a href="#resume" class="btn-secondary" onclick="scrollToResume(event)">View Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Skills Section -->
+    <section id="core-skills">
+        <div class="section-label">Technical Expertise</div>
+        <div class="section-title">Core Skills</div>
+        <div class="section-subtitle">
+            Key tools and disciplines across CAD, simulation, and EV engineering.
+        </div>
+        <div class="skills-cards-grid">
+            <div class="skill-card">
+                <div class="skill-card-label">CAD</div>
+                <div class="skill-card-tools">SolidWorks, Creo</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-label">FEA</div>
+                <div class="skill-card-tools">ANSYS, Static Structural Analysis</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-label">Engineering</div>
+                <div class="skill-card-tools">GD&amp;T, DFM/DFA, Machine Design</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-label">EV Systems</div>
+                <div class="skill-card-tools">Battery, Motor, BMS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-label">About Me</div>
+        <div class="section-title">Engineering Background</div>
+        <div class="about-grid">
+            <div class="about-left">
+                <div class="skills-list">
+                    <div class="skill-category">SolidWorks (Advanced)</div>
+                    <div class="skill-category">Creo Parametric</div>
+                    <div class="skill-category">Fusion 360</div>
+                    <div class="skill-category">AutoCAD</div>
+                    <div class="skill-category">FEA / Simulation</div>
+                    <div class="skill-category">EV Systems</div>
+                    <div class="skill-category">GD&T / DFM / DFA</div>
+                    <div class="skill-category">Sheet Metal Design</div>
+                    <div class="skill-category">Weldment Design</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <p>
+                    Currently pursuing M.Tech in Mechanical Design at Gautam Buddha University (2025-2027), 
+                    I bring hands-on expertise in CAD modeling, finite element analysis, and mechanical validation. 
+                    My undergraduate foundation from HCST Agra (2020-2024) combined with intensive training at 
+                    MyEquation E-Drive has positioned me at the intersection of traditional mechanical design 
+                    and emerging electric vehicle technologies.
+                </p>
+                <p>
+                    My engineering approach centers on validation-driven design—every CAD model is backed by 
+                    stress analysis, mesh convergence studies, and boundary condition verification. Whether 
+                    designing chassis structures, motor mounts, or drivetrain components, I ensure theoretical 
+                    calculations align with simulation results before moving to prototyping.
+                </p>
+                <p>
+                    Through industrial internships at Polymedicure Ltd., Petrobot Technologies, and Pareto 
+                    Aluminium Systems, I've developed a systematic methodology for tackling complex mechanical 
+                    challenges—from concept sketches through detailed design to manufacturing specifications. 
+                    My experience spans medical devices, industrial robotics, and aluminium structural systems, 
+                    giving me breadth across domains where precision and reliability are non-negotiable.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+         RESUME SECTION
+    ============================ -->
+    <section id="resume" style="background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width: 100%; padding: 6rem 2rem;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div class="section-label">Curriculum Vitae</div>
+            <div class="section-title">Resume</div>
+            <div class="section-subtitle">
+                Full academic and professional history. Scroll through or download for offline reference.
+            </div>
+            <embed 
+                src="Abhishek_Saraswat_Resume.pdf"
+                type="application/pdf"
+                class="resume-viewer"
+                onerror="this.style.display='none'; document.getElementById('resume-fallback').style.display='block';"
+            />
+            <div id="resume-fallback" style="display:none; text-align:center; padding: 3rem; background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-secondary);">
+                <p style="margin-bottom:1rem;">PDF viewer not supported in this browser.</p>
+                <a href="Abhishek_Saraswat_Resume.pdf" download class="btn-primary" style="display:inline-block;">Download Resume PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+         PROFESSIONAL EXPERIENCE SECTION
+    ============================ -->
+    <section id="experience">
+        <div class="section-label">Work History</div>
+        <div class="section-title">Professional Experience</div>
+        <div class="section-subtitle">
+            Industry exposure across medical devices, industrial robotics, and structural aluminium systems — building design thinking from real manufacturing constraints.
+        </div>
+
+        <div class="experience-grid">
+
+            <!-- Polymedicure -->
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">Graduate Engineer Trainee</div>
+                        <div class="exp-company">Polymedicure Ltd. · Faridabad</div>
+                    </div>
+                    <div class="exp-period">Mar 2024 – Jul 2024</div>
+                </div>
+                <ul class="exp-bullets">
+                    <li>Designed and validated medical device components in SolidWorks and Creo, applying GD&T standards to ensure dimensional compliance for high-precision assemblies.</li>
+                    <li>Created detailed 2D engineering drawings with GD&T annotations for manufacturing handoff, directly reducing design revision cycles and downstream rework.</li>
+                    <li>Collaborated with production teams to validate DFM/DFA principles, identifying features that compromised manufacturability and proposing geometry corrections.</li>
+                    <li>Managed BOM and design documentation packages for prototype sign-off, coordinating with senior engineers at each milestone review.</li>
+                </ul>
+                <div class="exp-tools">
+                    <span class="exp-tool">SolidWorks</span>
+                    <span class="exp-tool">Creo</span>
+                    <span class="exp-tool">GD&T</span>
+                    <span class="exp-tool">DFM/DFA</span>
+                    <span class="exp-tool">BOM Management</span>
+                </div>
+            </div>
+
+            <!-- Petrobot -->
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">Design Intern – Robotics</div>
+                        <div class="exp-company">Petrobot Technologies Pvt. Ltd. · Jaipur</div>
+                    </div>
+                    <div class="exp-period">Jul 2023 – Sep 2023</div>
+                </div>
+                <ul class="exp-bullets">
+                    <li>Led CAD modeling of an inspection rover chassis in SolidWorks, focusing on frame topology, sensor integration points, and motor mounting geometry.</li>
+                    <li>Optimized structural frame layout to balance sensor payload, drive motor mass, and overall structural rigidity within tight dimensional packaging constraints.</li>
+                    <li>Gained hands-on NDT exposure at Panipat Refinery — operating the rover in real industrial conditions with actual pipeline inspection requirements.</li>
+                    <li>Developed firsthand understanding of how design decisions impact performance under harsh industrial environments, including vibration, dust, and thermal variation.</li>
+                </ul>
+                <div class="exp-tools">
+                    <span class="exp-tool">SolidWorks</span>
+                    <span class="exp-tool">Chassis Design</span>
+                    <span class="exp-tool">NDT</span>
+                    <span class="exp-tool">Robotics Integration</span>
+                </div>
+            </div>
+
+            <!-- Pareto Aluminium -->
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">Design Intern</div>
+                        <div class="exp-company">Pareto Aluminium Systems LLC · Remote</div>
+                    </div>
+                    <div class="exp-period">Jun 2022 – Dec 2022</div>
+                </div>
+                <ul class="exp-bullets">
+                    <li>Designed aluminium extrusion-based structural systems with precise joint geometry and assembly fit, ensuring seamless field installation.</li>
+                    <li>Modeled sheet metal enclosures and brackets using SolidWorks Sheet Metal tools — applied K-factor and bend allowance calculations for production-accurate flat patterns.</li>
+                    <li>Delivered production-ready designs remotely across time zones, meeting client deadlines and revision cycles through disciplined version control and clear documentation.</li>
+                </ul>
+                <div class="exp-tools">
+                    <span class="exp-tool">SolidWorks Sheet Metal</span>
+                    <span class="exp-tool">K-Factor Calculations</span>
+                    <span class="exp-tool">Flat Pattern</span>
+                    <span class="exp-tool">Aluminium Extrusion</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================
+         ENGINEERING TIMELINE SECTION
+    ============================ -->
+    <section id="timeline">
+        <div class="section-label">Career Progression</div>
+        <div class="section-title">Engineering Timeline</div>
+        <div class="section-subtitle">
+            A trajectory of increasing technical complexity — from academic foundations to specialized industry roles to advanced research.
+        </div>
+
+        <div class="timeline-container">
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-period">2020 – 2024</div>
+                <div class="timeline-title">B.Tech – Mechanical Engineering</div>
+                <div class="timeline-sub">HCST, Agra</div>
+                <ul class="timeline-points">
+                    <li>Built strong foundation in Strength of Materials, Machine Design, and Manufacturing Processes</li>
+                    <li>Developed CAD proficiency in SolidWorks and AutoCAD through coursework and self-driven projects</li>
+                    <li>Graduated with hands-on understanding of engineering drawing standards and tolerance analysis</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-period">Jun 2022 – Dec 2022</div>
+                <div class="timeline-title">Design Intern – Pareto Aluminium Systems</div>
+                <div class="timeline-sub">Remote · First Industry Exposure</div>
+                <ul class="timeline-points">
+                    <li>Aluminium extrusion structural systems design</li>
+                    <li>Sheet metal DFM — K-factor and bend allowance calculations</li>
+                    <li>Remote professional engineering deliverables</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-period">Jul 2023 – Sep 2023</div>
+                <div class="timeline-title">Design Intern – Petrobot Technologies</div>
+                <div class="timeline-sub">Jaipur · Industrial Robotics</div>
+                <ul class="timeline-points">
+                    <li>Rover chassis structural design with sensor integration</li>
+                    <li>NDT field exposure at Panipat Refinery — real industrial constraints</li>
+                    <li>Engineering under harsh environment performance requirements</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-period">Mar 2024 – Jul 2024</div>
+                <div class="timeline-title">Graduate Engineer Trainee – Polymedicure</div>
+                <div class="timeline-sub">Faridabad · Medical Device Industry</div>
+                <ul class="timeline-points">
+                    <li>Medical device component design with GD&T validation</li>
+                    <li>DFM/DFA collaboration with production — reducing revision cycles</li>
+                    <li>BOM management and prototype sign-off documentation</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-period">Nov 2025</div>
+                <div class="timeline-title">E-Drive Certification – MyEquation</div>
+                <div class="timeline-sub">Electric Vehicle Design & Build Program (45 Days)</div>
+                <ul class="timeline-points">
+                    <li>EV powertrain: motors, controllers, transmission</li>
+                    <li>Battery management systems (BMS) and charging infrastructure</li>
+                    <li>Thermal management systems (TMS) and vehicle dynamics</li>
+                    <li>Hands-on full EV assembly build by industry experts</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-period">2025 – 2027</div>
+                <div class="timeline-title">M.Tech – Mechanical Design</div>
+                <div class="timeline-sub">Gautam Buddha University · Current</div>
+                <ul class="timeline-points">
+                    <li>Advanced FEA, structural optimization, and fatigue analysis</li>
+                    <li>Single-seater EV chassis design as major research project</li>
+                    <li>Dynamic loading analysis and EV drivetrain integration studies</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+        <div class="section-label">Featured Projects</div>
+        <div class="section-title">Engineering Portfolio</div>
+        <div class="section-subtitle">
+            Major design projects demonstrating CAD proficiency, structural analysis, and systems integration.
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1: Single Seater EV -->
+            <div class="project-card">
+                <img src="Single seater EV Isometric view.jpeg" alt="Single Seater EV" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Single-Seater EV Car (M.Tech Project)</h3>
+                    <p class="project-description">
+                        Comprehensive electric vehicle design from concept to detailed component-level CAD, integrating a PMSM hub motor in-wheel powertrain with steer-by-wire architecture. Vehicle hardpoints: 2200–2600 mm length, 1200–1400 mm width, 1600–1800 mm wheelbase, and 140–180 mm ground clearance for urban-optimized packaging.
+                    </p>
+                    <div class="project-tech-block">
+                        <h4>Hub Motor Architecture & Load Path</h4>
+                        <ul>
+                            <li>PMSM hub motors eliminate traditional transmission — reducing unsprung mass and enabling independent torque vectoring per wheel</li>
+                            <li>Load path: Road input → wheel hub → bearing → upright → suspension linkages → chassis frame → driver cell</li>
+                            <li>Steer-by-wire system removes mechanical column, improving front packaging and enabling variable steering ratio</li>
+                            <li>Battery mounting centralized at chassis floor — lowering CG, balancing 50/50 weight distribution</li>
+                        </ul>
+                    </div>
+                    <div class="project-tech-block">
+                        <h4>Design Constraints & FEA Planning</h4>
+                        <ul>
+                            <li>Weight optimization: target sub-400 kg vehicle — every bracket and mount reviewed for material removal</li>
+                            <li>Packaging: hub motors require careful upright geometry to maintain suspension kinematics</li>
+                            <li>Planned FEA studies: chassis bending stiffness, torsional rigidity (Nm/deg), motor mount fatigue, and impact load cases</li>
+                            <li>Thermal FEA planned for battery compartment under peak discharge cycles</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Hub Motors</span>
+                        <span class="tag">Chassis Design</span>
+                        <span class="tag">EV Systems</span>
+                        <span class="tag">Steer-by-Wire</span>
+                        <span class="tag">FEA Validation</span>
+                        <span class="tag">SolidWorks</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Electric Skateboard -->
+            <div class="project-card">
+                <img src="E-Skateboard Isometric view.jpeg" alt="Electric Skateboard" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Electric Skateboard</h3>
+                    <p class="project-description">
+                        Full electromechanical design — from CAD assembly to working prototype — covering deck structure, belt drivetrain, motor integration, and bearing-axle load transfer. Rider load assumption of 800 N governed all structural sizing decisions, with FEA validation performed on critical components.
+                    </p>
+                    <div class="project-tech-block">
+                        <h4>Structural Analysis & Load Considerations</h4>
+                        <ul>
+                            <li>Rider load of ~800 N creates three-point bending on deck — maximum bending moment at midspan, peak stress at truck mounting cutouts</li>
+                            <li>Deck material selected for high flexural rigidity-to-weight ratio — stiffness must balance rider comfort with minimal deflection at speed</li>
+                            <li>Motor mount bracket is the highest-stress zone — torque reaction + road vibration creates combined bending and shear loading</li>
+                            <li>Axle-bearing interface analyzed for contact stress and radial load capacity under combined rider + cornering forces</li>
+                        </ul>
+                    </div>
+                    <div class="project-tech-block">
+                        <h4>FEA Outcomes</h4>
+                        <ul>
+                            <li>Deck stress validation confirmed safety factors >2.5 under static 800 N load</li>
+                            <li>Axle deflection under combined load within elastic range — no yielding predicted</li>
+                            <li>Motor mount bracket: local stress concentration at weld toe — recommended fillet radius increase</li>
+                            <li>Prototype built and validated — motor-to-wheel power transfer, rigidity, and assembly tolerances confirmed</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Product Design</span>
+                        <span class="tag">Drivetrain</span>
+                        <span class="tag">Structural Analysis</span>
+                        <span class="tag">FEA</span>
+                        <span class="tag">Prototype</span>
+                        <span class="tag">SolidWorks</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: E-Rickshaw Chassis -->
+            <div class="project-card">
+                <img src="E-rikshaw ISOMETRIC VIEW.jpeg" alt="E-Rickshaw Chassis" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">E-Rickshaw Chassis Frame</h3>
+                    <p class="project-description">
+                        Weldment-based chassis designed for real payload capacity using SolidWorks Weldments with standard hollow square section profiles. Structural analysis addressed combined passenger and battery loading, torsional rigidity under uneven road surfaces, and joint integrity at weld connections.
+                    </p>
+                    <div class="project-tech-block">
+                        <h4>Load Cases & Structural Behavior</h4>
+                        <ul>
+                            <li>Passenger load: ~3 persons × ~750 N + driver — total live load ~3000 N distributed over cross members</li>
+                            <li>Battery pack: 80–120 kg positioned at rear floor — creates rear-biased bending moment in longitudinal members</li>
+                            <li>Torsional load case: single wheel on obstacle (road bump) introduces twist across frame — critical for weld joint integrity</li>
+                            <li>Frame cross members sized to prevent lateral buckling under combined bending and torsion</li>
+                        </ul>
+                    </div>
+                    <div class="project-tech-block">
+                        <h4>Weld Joints & FEA Validation</h4>
+                        <ul>
+                            <li>Stress concentration at junction nodes between longitudinal and cross members — local mesh refinement applied in FEA</li>
+                            <li>Weld toes treated as potential fatigue initiation points — FEA confirmed adequate factors of safety for static loading</li>
+                            <li>FEA on chassis bar: stress and deformation results validated against hand beam calculations (σ = M·y/I)</li>
+                            <li>Square hollow sections selected for optimal torsional stiffness-to-weight — outperform open sections in twist resistance</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Frame Design</span>
+                        <span class="tag">Weldments</span>
+                        <span class="tag">Load Distribution</span>
+                        <span class="tag">Torsional Analysis</span>
+                        <span class="tag">FEA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Wall Climbing Rover -->
+            <div class="project-card">
+                <img src="WALL CLIMBING rover.jpg" alt="Wall Climbing Rover" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Wall-Climbing Rover</h3>
+                    <p class="project-description">
+                        20+ part assembly featuring vacuum adhesion locomotion, encoder-controlled drive motors, and a compliant spine linkage system. The core engineering challenge was maintaining suction seal integrity while managing reaction forces from gravity, rover weight, and dynamic motion on vertical surfaces.
+                    </p>
+                    <div class="project-tech-block">
+                        <h4>Vacuum Adhesion Principle</h4>
+                        <ul>
+                            <li>Adhesion force = Pressure differential (ΔP) × Contact area — vacuum pump must sustain ΔP against leakage and rover weight component normal to surface</li>
+                            <li>On vertical surfaces: adhesion force must exceed rover weight + friction demand from drive torque reaction</li>
+                            <li>Sealing geometry is critical — compliant seal material must conform to surface irregularities while minimizing rolling resistance at wheel edges</li>
+                            <li>Structural frame must resist: vacuum reaction forces (inward pull), drive reaction moments, and vibration from surface discontinuities</li>
+                        </ul>
+                    </div>
+                    <div class="project-tech-block">
+                        <h4>Mechanism & Load Transfer</h4>
+                        <ul>
+                            <li>Spine linkage system distributes suction load across multiple contact zones — prevents single-point seal failure</li>
+                            <li>Motor shaft and linkage geometry designed for interference-free motion across full operating range — validated via SolidWorks assembly mates</li>
+                            <li>Load path: vacuum reaction → base plate → frame → motor mounts — each interface checked for adequate shear capacity</li>
+                            <li>Sub-assembly modular construction enables field disassembly — critical for inspection rover deployment and maintenance</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Mechanism Design</span>
+                        <span class="tag">Vacuum System</span>
+                        <span class="tag">Linkages</span>
+                        <span class="tag">Assembly</span>
+                        <span class="tag">Inspection Robotics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEA Validation Section -->
+    <section id="fea">
+        <div class="section-label">Engineering Validation</div>
+        <div class="section-title">FEA Studies</div>
+        <div class="section-subtitle">
+            Comprehensive finite element analysis workflow demonstrating mesh convergence, 
+            boundary condition application, and results interpretation across structural load cases.
+        </div>
+
+        <!-- FEA Engineering Workflow Block -->
+        <div class="fea-workflow-block">
+            <h3>FEA Engineering Workflow</h3>
+            <div class="fea-workflow-grid">
+                <div class="fea-workflow-item">
+                    <h4>Constraint Modeling</h4>
+                    <p>Pin vs. fixed supports capture real-world joint behavior. Pin allows rotation while constraining translation — fixed over-constrains and artificially elevates stiffness. Correct constraint selection directly determines result validity.</p>
+                </div>
+                <div class="fea-workflow-item">
+                    <h4>Mesh Convergence</h4>
+                    <p>Results accepted only when successive mesh refinements produce &lt;5% change in peak stress. Stress requires finer elements than displacement due to its derivative relationship with strain. High-gradient regions (holes, fillets, welds) receive local refinement.</p>
+                </div>
+                <div class="fea-workflow-item">
+                    <h4>Stress Concentration (Kt)</h4>
+                    <p>Kt ≈ 3 for circular holes in tensile plates — a classical benchmark used to verify solver accuracy. Peak stress at hole edges perpendicular to load; coarse mesh underestimates by ~20%. Essential for bolt hole and bracket design decisions.</p>
+                </div>
+                <div class="fea-workflow-item">
+                    <h4>Hand Calculation Validation</h4>
+                    <p>Every FEA study validated against closed-form solutions: σ = F/A (tension), σ = My/I (bending), δ = PL³/3EI (cantilever). Solver accuracy confirmed within 2% for standard geometries — builds confidence before applying FEA to complex assemblies.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fea-grid">
+            <!-- Study 1: Motor Mounting Plate -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Hub Motor Mounting Plate</h3>
+                    <div class="fea-number">Study 01</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result motor mounting plate stress analysis.jpg" alt="Motor Plate Stress" class="fea-img">
+                    <img src="FEA result motor mounting plate Displacement analysis.jpg" alt="Motor Plate Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Hub motor mounting plates are critical in in-wheel EV architectures. In production EVs, these plates transfer motor torque and road reaction forces into the chassis upright. Failure modes include bolt hole fatigue and plate bending under dynamic braking loads.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Model Details</h4>
+                        <ul>
+                            <li>Material: Aluminum 6061-T6 (σ_yield = 276 MPa)</li>
+                            <li>Geometry: Mounting plate with bolt pattern</li>
+                            <li>Mesh: Parabolic tetrahedral, ~8mm global size</li>
+                            <li>Nodes: ~123,000 | Elements: ~71,000</li>
+                        </ul>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Boundary Conditions</h4>
+                        <ul>
+                            <li>Pin constraints at bolt locations (radial & axial fixed, tangential free)</li>
+                            <li>Multiple support points for realistic load distribution</li>
+                            <li>Pin chosen over fixed: allows bolt rotation, prevents artificial constraint stiffness</li>
+                        </ul>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Applied Loads</h4>
+                        <ul>
+                            <li>Vertical force: 227 N</li>
+                            <li>Lateral force: 120 N</li>
+                            <li>Moment: 50 Nm</li>
+                        </ul>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Results & Validation</h4>
+                        <ul>
+                            <li>Max Von Mises Stress: ~2.4 MPa</li>
+                            <li>Max Displacement: ~0.0007 mm</li>
+                            <li>Safety Factor: >100 (highly conservative)</li>
+                        </ul>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Extreme safety factor flags over-design. Stress concentrations at bolt holes confirm Kt ≈ 3 behavior. Recommendation: reduce plate thickness or switch to lower-grade alloy to save weight without compromising structural integrity. Validated for prototype use.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 2: Tension Bar -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Axial Tension Bar Analysis</h3>
+                    <div class="fea-number">Study 02</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result Tention bar stress analysis.jpg" alt="Tension Bar Stress" class="fea-img">
+                    <img src="FEA result Tention bar displacement analysis.jpg" alt="Tension Bar Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Tensile bar behavior governs tie rods, connecting rods, suspension links, and structural struts. Accurate uniaxial stress prediction is the baseline competency for any structural FEA workflow.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Model Details</h4>
+                        <ul>
+                            <li>Material: Structural steel</li>
+                            <li>Geometry: Cylindrical bar</li>
+                            <li>Element type: Parabolic tetrahedral</li>
+                            <li>Tensile force: 1000 N</li>
+                        </ul>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Validation</h4>
+                        <p>FEA results match hand calculation σ = F/A within 0.5%, confirming mesh adequacy. Uniform stress distribution validates Saint-Venant's principle. Displacement increases linearly from fixed end — matches elastic deformation theory exactly.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Establishes solver baseline. Confidence gained here allows trusted application to complex geometries. Any deviation from σ = F/A in this geometry would indicate meshing or constraint errors requiring correction before proceeding.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 3: Shaft with Perpendicular Load -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Shaft Under Bending Load</h3>
+                    <div class="fea-number">Study 03</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result Shaft with perpendicular load stress analysis.jpg" alt="Shaft Bending Stress" class="fea-img">
+                    <img src="FEA result Shaft with perpendicular load displacement analysis.jpg" alt="Shaft Bending Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Transverse loading is the dominant failure mode for drive shafts, axles, and rotating machine components. This study directly informs skateboard axle and EV hub motor shaft sizing decisions.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Mesh Strategy</h4>
+                        <p>Refined mesh at fixed support where stress gradient is highest. Coarser mesh along shaft body — adequate for capturing linear stress distribution. Parabolic elements handle curved geometry without excessive element count.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Key Findings</h4>
+                        <p>Maximum stress at fixed support — confirms beam theory (M_max at constraint). Stress gradient visible from neutral axis to outer fibers. Deflection curve matches cantilever analytical solution. Refined mesh at support correctly captures stress concentration.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>For shaft design: stress is highest at supports and geometric transitions. Designing fillets at shoulders significantly reduces Kt. This understanding directly applied when sizing skateboard axle-to-truck interface geometry.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 4: Cantilever Beam -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Cantilever Beam Bending</h3>
+                    <div class="fea-number">Study 04</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result cantiliver beam on bending  stress analysis.jpg" alt="Cantilever Stress" class="fea-img">
+                    <img src="FEA result cantiliver beam on bending  displacement analysis.jpg" alt="Cantilever Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Cantilever loading appears in motor mounts, bracket arms, shelf supports, and overhanging chassis members. This is a foundational validation case for all bracket-type structural components.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Validation Approach</h4>
+                        <p>Compared FEA max stress (σ = My/I) and tip deflection (δ = PL³/3EI) against hand calculations. Results within 2% error — confirms solver accuracy and adequate mesh refinement in high-gradient regions near the fixed wall.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Any bracket or arm under point loading behaves as a cantilever. Reducing arm length or adding a gusset near the root dramatically reduces peak stress — a key DFM lesson that carries directly into motor mount and frame bracket design.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 5: L-Bracket Pin Support -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">L-Bracket Pin Support Configuration</h3>
+                    <div class="fea-number">Study 05</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result L bracket pin support stress analysis.jpg" alt="L-Bracket Pin Stress" class="fea-img">
+                    <img src="FEA result L bracket pin support Displacement analysis.jpg" alt="L-Bracket Pin Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>L-brackets are ubiquitous in mechanical assemblies — used in electronics enclosures, machine frames, automotive body mounts, and structural supports. Constraint type (pin vs. fixed) significantly changes both stress distribution and displacement behavior.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Mesh Strategy</h4>
+                        <p>Mesh refined at the pin location and bracket corner — both high-stress zones. Global mesh set to capture overall deflection behavior; local refinement at geometric transitions to avoid missing stress peaks.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Boundary Condition Study</h4>
+                        <p>Pin support allows rotation while constraining translation. Stress pattern differs significantly from fixed support case. Maximum stress at pin location due to bearing contact and local bending moment reaction. Demonstrates the critical importance of accurate constraint modeling.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>If physical joint allows rotation (bolted with clearance, hinged), use pin constraint. Fixed constraint artificially stiffens model and underestimates displacement. Choosing wrong constraint type can lead to 30%+ error in deflection prediction.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 6: L-Bracket Fixed Support -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">L-Bracket Fixed Support Configuration</h3>
+                    <div class="fea-number">Study 06</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result L bracket fix support stress analysis.jpg" alt="L-Bracket Fixed Stress" class="fea-img">
+                    <img src="FEA result L bracket fix support Displacement analysis.jpg" alt="L-Bracket Fixed Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Fixed support models welded-in or press-fit brackets where zero rotation is enforced at the interface. Common in structural steelwork and precision machine frames where rigidity is essential.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Comparison Study</h4>
+                        <p>Fixed support increases constraint, reducing displacement but concentrating stress at corner. ~30% stress increase versus pin support case. Engineering decision: choose pin if rotation is acceptable and displacement must be controlled; fixed if rigidity is critical regardless of stress. Trade-off analysis is essential.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Studies 05 and 06 together form a boundary condition decision framework applicable to any bracket, joint, or support in a real assembly. This paired comparison is a fundamental FEA competency for production-level structural analysis.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 7: Plate with Hole -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Plate with Circular Hole (Stress Concentration)</h3>
+                    <div class="fea-number">Study 07</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result Plate with hole stress analysis.jpg" alt="Plate Hole Stress" class="fea-img">
+                    <img src="FEA result Plate with hole displacement analysis.jpg" alt="Plate Hole Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Every bolt hole, access port, and lightening cutout in a structural component creates a stress concentration. This study is directly applicable to chassis perforation analysis, motor mount bolt patterns, and any plate subjected to in-plane tensile loading.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Mesh Strategy</h4>
+                        <p>Critical mesh refinement at hole edge — coarse mesh underestimates peak by ~20%. Mesh density progressively reduced away from hole. Convergence confirmed by comparing 10mm, 5mm, and 2mm mesh at hole perimeter.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Stress Concentration Factor</h4>
+                        <p>Classic case demonstrating Kt ≈ 3 for hole in tensile plate. Peak stress at hole edge perpendicular to load direction. FEA result closely matches theoretical Kt = 3(1 - d/w) for hole-to-width ratio used. Essential learning for bolt hole and cutout design.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Reduce Kt by: increasing hole-to-edge distance, adding material buildup (boss) around hole, or using elliptical rather than circular cutouts when load direction is known. This study forms the basis for all perforated plate and fastened joint assessments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 8: Mesh Convergence Studies -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Mesh Convergence Analysis</h3>
+                    <div class="fea-number">Study 08–11</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result 30 mm mess  stress analysis.jpg" alt="30mm Mesh" class="fea-img">
+                    <img src="FEA result 20 mm mess  stress analysis.jpg" alt="20mm Mesh" class="fea-img">
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result 5 mm mess  stress analysis.jpg" alt="5mm Mesh" class="fea-img">
+                    <img src="FEA result 2.5 mm mess  stress analysis.jpg" alt="2.5mm Mesh" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Mesh convergence is mandatory in professional FEA practice. Product certification standards (ASME, Eurocodes) require demonstrated convergence. Every FEA result in this portfolio was subjected to convergence verification before being accepted.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Mesh Strategy</h4>
+                        <p>Progressive refinement sequence: 30mm → 20mm → 5mm → 2.5mm element size. Each iteration run independently. Peak stress and maximum displacement extracted and compared. Accepted result only when change between iterations &lt;5%.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Convergence Criteria</h4>
+                        <p>Stress results converge when change between successive refinements &lt;5%. Displacement converges faster than stress due to stress being a derived (differentiated) quantity. 2.5mm mesh provides adequate accuracy for this geometry class.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Stress requires finer mesh than displacement due to its derivative relationship with deformation. High-gradient regions (holes, corners, fillets) need local refinement even when global mesh is adequate. Over-refinement wastes computational resources without improving accuracy — balance is key.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 9: Combined Loading -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Shaft Under Combined Tension & Bending</h3>
+                    <div class="fea-number">Study 12</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result shaft tention and bending stress analysis.jpg" alt="Combined Load Stress" class="fea-img">
+                    <img src="FEA result shaft tention and bending Displacement  analysis.jpg" alt="Combined Load Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Combined loading is the realistic operating condition for most shafts in machinery, automotive axles, and robotic joints. Pure tension or pure bending in isolation is rare in service; combined state governs design.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Mesh Strategy</h4>
+                        <p>Refined mesh at fixed support and shaft mid-section where combined stress peaks occur. Parabolic elements maintain accuracy at transition zones between load application regions.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Multiaxial Loading</h4>
+                        <p>Superposition of axial and bending stresses analyzed using Von Mises criterion for yielding prediction under combined state. Results show stress varies along shaft — pure tension at neutral axis, combined tension+bending at outer fibers. Critical for shaft design.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Von Mises criterion correctly predicts onset of yielding under combined loading — must be used instead of principal stress criterion for ductile materials. This study applies directly to EV hub motor shaft sizing under simultaneous torque and bending from road loads.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study 10: Shaft Tension Only -->
+            <div class="fea-study">
+                <div class="fea-header">
+                    <h3 class="fea-study-title">Shaft Tension Loading</h3>
+                    <div class="fea-number">Study 13</div>
+                </div>
+                <div class="fea-images">
+                    <img src="FEA result Shaft with tention stress analysis.jpg" alt="Shaft Tension Stress" class="fea-img">
+                    <img src="FEA result Shaft with tention displacement analysis.jpg" alt="Shaft Tension Displacement" class="fea-img">
+                </div>
+                <div class="fea-details">
+                    <div class="detail-group">
+                        <h4>Engineering Context</h4>
+                        <p>Pure tension in a shaft occurs in tie rod applications, suspension link members, and structural struts. Establishing this clean baseline before applying combined loading is essential FEA practice.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Validation</h4>
+                        <p>Uniform stress distribution across cross-section validates mesh quality and confirms no spurious stress artifacts from constraint application. Comparison with combined loading case (Study 12) isolates and quantifies the bending contribution specifically.</p>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Design Insight</h4>
+                        <p>Baseline pure tension result used as reference to calculate bending contribution in Study 12. This differential approach is how FEA is used in practice to understand individual load contributions and prioritize design changes for maximum stress reduction per unit weight saved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAD Models Section -->
+    <section id="cad-models">
+        <div class="section-label">CAD Portfolio</div>
+        <div class="section-title">Component Models</div>
+        <div class="section-subtitle">
+            Standard mechanical components and assemblies demonstrating SolidWorks proficiency across part modeling, weldments, sheet metal, and assembly design.
+        </div>
+
+        <div class="cad-grid">
+            <div class="cad-card">
+                <img src="Ball Bearing.png" alt="Ball Bearing" class="cad-image">
+                <div class="cad-name">Ball Bearing</div>
+            </div>
+            <div class="cad-card">
+                <img src="Bolt.png" alt="Bolt" class="cad-image">
+                <div class="cad-name">Hex Bolt</div>
+            </div>
+            <div class="cad-card">
+                <img src="DC MOTOR.jpg" alt="DC Motor" class="cad-image">
+                <div class="cad-name">DC Motor</div>
+            </div>
+            <div class="cad-card">
+                <img src="DrillBit.png" alt="Drill Bit" class="cad-image">
+                <div class="cad-name">Drill Bit</div>
+            </div>
+            <div class="cad-card">
+                <img src="NUT.jpg" alt="Nut" class="cad-image">
+                <div class="cad-name">Hex Nut</div>
+            </div>
+            <div class="cad-card">
+                <img src="Pipe.png" alt="Pipe" class="cad-image">
+                <div class="cad-name">Pipe</div>
+            </div>
+            <div class="cad-card">
+                <img src="Piston.png" alt="Piston" class="cad-image">
+                <div class="cad-name">Piston Assembly</div>
+            </div>
+            <div class="cad-card">
+                <img src="Propeller.png" alt="Propeller" class="cad-image">
+                <div class="cad-name">Propeller</div>
+            </div>
+            <div class="cad-card">
+                <img src="Sheet metal box.jpeg" alt="Sheet Metal" class="cad-image">
+                <div class="cad-name">Sheet Metal Box</div>
+            </div>
+            <div class="cad-card">
+                <img src="Spur Gear.png" alt="Spur Gear" class="cad-image">
+                <div class="cad-name">Spur Gear</div>
+            </div>
+            <div class="cad-card">
+                <img src="WHEEL AND RIM ASSEMBLY.jpeg" alt="Wheel Rim" class="cad-image">
+                <div class="cad-name">Wheel & Rim Assembly</div>
+            </div>
+            <div class="cad-card">
+                <img src="Single seater EV Component view.jpeg" alt="EV Components" class="cad-image">
+                <div class="cad-name">EV Component View</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+         LET'S CONNECT SECTION
+    ============================ -->
+    <section id="connect">
+        <div class="section-label">Get In Touch</div>
+        <div class="section-title">Let's Connect</div>
+        <div class="section-subtitle">
+            Open to collaborations, research opportunities, and mechanical design roles.
+        </div>
+
+        <div class="connect-grid">
+            <div class="connect-left">
+                <p>
+                    Whether you're looking for a mechanical design engineer with strong CAD and FEA skills, a research collaborator on EV systems, or someone who bridges hands-on manufacturing experience with advanced simulation — I'd be glad to connect.
+                </p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-icon">✉</span>
+                        <a href="mailto:saraswat.abhi1113@gmail.com">saraswat.abhi1113@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🔗</span>
+                        <a href="https://linkedin.com/in/saraswatabhi" target="_blank">linkedin.com/in/saraswatabhi</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <a href="tel:+919045308302">+91 9045308302</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Greater Noida, Uttar Pradesh, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connect-right">
+                <div class="connect-form">
+                    <div class="form-group">
+                        <div class="form-field">
+                            <label>Name</label>
+                            <input type="text" id="form-name" placeholder="Your Name">
+                        </div>
+                        <div class="form-field">
+                            <label>Email</label>
+                            <input type="email" id="form-email" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label>Subject</label>
+                        <input type="text" id="form-subject" placeholder="Collaboration / Opportunity / Research">
+                    </div>
+                    <div class="form-field">
+                        <label>Message</label>
+                        <textarea id="form-message" rows="6" placeholder="Tell me about the opportunity or project..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="sendMessage()" style="border: none; font-family: 'Space Grotesk', sans-serif;">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-cta">
+                Designed and built with engineering precision. <strong>Available for design roles and research collaborations.</strong>
+            </p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/saraswatabhi" target="_blank">LinkedIn</a>
+                <a href="mailto:saraswat.abhi1113@gmail.com">Email</a>
+                <a href="#resume">Resume</a>
+                <a href="#connect">Contact</a>
+                <a href="#hero">Back to Top</a>
+            </div>
+            <p class="copyright">© 2026 Abhishek Saraswat · Mechanical Design Engineer · Greater Noida, India</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToResume(e) {
+            e.preventDefault();
+            document.getElementById('resume').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+        }
+
+        function sendMessage() {
+            const name = document.getElementById('form-name').value.trim();
+            const email = document.getElementById('form-email').value.trim();
+            const subject = document.getElementById('form-subject').value.trim();
+            const message = document.getElementById('form-message').value.trim();
+
+            const mailSubject = encodeURIComponent(subject || 'Portfolio Inquiry');
+            const mailBody = encodeURIComponent(
+                `Hi Abhishek,\n\n${message}\n\n---\nFrom: ${name}\nEmail: ${email}`
+            );
+            window.location.href = `mailto:saraswat.abhi1113@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+                menu.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
